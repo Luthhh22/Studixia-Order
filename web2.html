@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Micro Learning</title>
+
+
+</head>
+
+<body>
+
+<header>
+<h1>Micro Learning</h1>
+</header>
+
+<div class="container">
+    <h2>Form Pemesanan</h2>
+
+<form id="formPesanan">
+
+<h3 class="section-title">Pilih Mentor</h3>
+<div class="card-container">
+
+<input type="radio" id="m1" name="mentor" value="Muhammad Luthfi Atsani" required>
+<label for="m1" class="card-option">
+    <strong>Muhammad Luthfi</strong>
+    <p>Riset & Pendidikan</p>
+</label>
+
+<input type="radio" id="m2" name="mentor" value="Rizki Satya Ramadhan">
+<label for="m2" class="card-option">
+    <strong>Rizki Satya</strong>
+    <p>IT & Programming</p>
+</label>
+
+<input type="radio" id="m3" name="mentor" value="Random">
+<label for="m3" class="card-option">
+    <strong>Random Mentor</strong>
+    <p>Disesuaikan kebutuhan</p>
+</label>
+
+</div>
+
+<h3 class="section-title">Jenis Tugas</h3>
+<select id="jenisTugas" required>
+<option value="">-- Pilih --</option>
+<option>Skripsi/Tesis</option>
+<option>Jurnal/Paper</option>
+<option>Makalah/Laporan</option>
+<option>Presentasi</option>
+</select>
+
+<h3 class="section-title">Data Diri</h3>
+<input type="text" id="nama" placeholder="Nama Lengkap" required>
+<input type="email" id="email" placeholder="Email" required>
+<textarea id="catatan" placeholder="Jelaskan kebutuhan Anda"></textarea>
+
+<button type="submit">Lanjut ke Konfirmasi</button>
+
+</form>
+</div>
+
+<div id="orderStatus" class="order-status hidden">
+  <div class="status-badge">
+    <span class="dot"></span>
+    <span class="status-text">Diproses</span>
+  </div>
+  <p class="status-message">
+    Pesanan kamu sedang diproses, mohon tunggu konfirmasi dari admin kami, terimakasih.
+  </p>
+</div>
+
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+    <h3>Konfirmasi Pesanan</h3>
+    <p><strong>Nama:</strong> <span id="cNama"></span></p>
+    <p><strong>Mentor:</strong> <span id="cMentor"></span></p>
+    <p><strong>Jenis Tugas:</strong> <span id="cTugas"></span></p>
+
+    <div class="modal-buttons">
+    <button onclick="tutupModal()" style="background:#ccc;color:black;">Batal</button>
+    <button onclick="kirimWA()">Pesan Sekarang</button>
+    </div>
+</div>
+</div>
+
+<div id="successModal" class="modal">
+    <div class="modal-content success-box">
+        <div class="checkmark">✔</div>
+        <h3>Pesanan Berhasil!</h3>
+        <p>Pesanan kamu sedang diproses.<br>
+        Mohon tunggu konfirmasi dari admin kami.</p>
+        <button onclick="tutupSuccess()">Konfirmasi</button>
+    </div>
+</div>
+</div>
+
+
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 15px 0;
+  font-weight: 600;
+  color: #facc15;
+}
+
+.status-indicator .dot {
+  width: 10px;
+  height: 10px;
+  background: #facc15;
+  border-radius: 50%;
+  animation: blink 1s infinite;
+}
+
+.status-desc {
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+.order-status {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  background-color: #0A1F44; /* biru dominan */
+  color: white;
+  border-left: 4px solid #FFD600; /* aksen kuning */
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  background-color: #112B5C;
+  padding: 6px 12px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+.status-badge .dot {
+  width: 10px;
+  height: 10px;
+  background-color: #FFD600; /* kuning */
+  border-radius: 50%;
+  margin-right: 8px;
+  animation: blink 1s infinite;
+}
+
+.status-text {
+  font-weight: bold;
+  color: #FFD600;
+}
+
+.status-message {
+  margin: 0;
+  font-size: 14px;
+}
+
+.success-box {
+  text-align: center;
+  animation: popIn 0.4s ease;
+}
+
+.checkmark {
+  font-size: 60px;
+  color: #22c55e;
+  margin-bottom: 15px;
+  animation: scaleCheck 0.5s ease;
+}
+
+@keyframes scaleCheck {
+  0% { transform: scale(0); }
+  70% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+:root {
+  --blue-main: #1e40af;      /* Biru utama */
+  --blue-dark: #1e3a8a;      /* Biru gelap */
+  --blue-soft: #3b82f6;      /* Biru terang */
+  --yellow: #facc15;         /* Kuning aksen */
+  --bg-light: #f1f5f9;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: var(--bg-light);
+}
+
+/* HEADER */
+header {
+  background: var(--blue-main);
+  color: white;
+  padding: 22px 40px;
+  font-size: 22px;
+  font-weight: 700;
+  position: relative;
+}
+
+/* RUNNING YELLOW LINE */
+header::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -40%;
+  width: 40%;
+  height: 4px;
+  background: var(--yellow);
+  animation: runLine 2.5s linear infinite;
+}
+
+@keyframes runLine {
+  0% { left: -40%; }
+  100% { left: 100%; }
+}
+
+/* CONTAINER */
+.container {
+  max-width: 950px;
+  margin: 50px auto;
+  background: white;
+  padding: 40px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+h2 {
+  margin-bottom: 20px;
+  color: var(--blue-dark);
+}
+
+.section-title {
+  margin-top: 30px;
+  margin-bottom: 15px;
+  font-weight: 600;
+  color: var(--blue-main);
+}
+
+/* CARD */
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card-option {
+  border: 2px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 20px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  text-align: center;
+  background: white;
+}
+
+.card-option:hover {
+  transform: translateY(-5px);
+  border-color: var(--blue-soft);
+  box-shadow: 0 8px 20px rgba(59,130,246,0.2);
+}
+
+input[type="radio"] {
+  display: none;
+}
+
+input[type="radio"]:checked + .card-option {
+  border-color: var(--yellow);
+  background: #fef9c3;
+}
+
+/* INPUT */
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  transition: 0.3s;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--blue-soft);
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+}
+
+/* BUTTON */
+button {
+  margin-top: 25px;
+  padding: 14px;
+  width: 100%;
+  background: var(--blue-main);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: var(--yellow);
+  color: var(--blue-dark);
+}
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(30,64,175,0.4);
+  backdrop-filter: blur(3px);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 420px;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.modal-buttons button:first-child {
+  background: #e5e7eb;
+  color: var(--blue-dark);
+}
+
+.modal-buttons button:first-child:hover {
+  background: #cbd5e1;
+}
+</style>
+
+<script>
+const form = document.getElementById("formPesanan");
+const modal = document.getElementById("modal");
+
+form.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const nama = document.getElementById("nama").value;
+    const mentor = document.querySelector('input[name="mentor"]:checked').value;
+    const tugas = document.getElementById("jenisTugas").value;
+
+    document.getElementById("cNama").innerText = nama;
+    document.getElementById("cMentor").innerText = mentor;
+    document.getElementById("cTugas").innerText = tugas;
+
+    modal.style.display = "flex";
+});
+
+function tutupModal(){
+    modal.style.display = "none";
+}
+
+function tutupSuccess(){
+    document.getElementById("successModal").style.display = "none";
+}
+
+function kirimWA(){
+    const nama = document.getElementById("nama").value;
+    const mentor = document.querySelector('input[name="mentor"]:checked').value;
+    const tugas = document.getElementById("jenisTugas").value;
+
+    const pesan = `Halo Admin Micro Learning,
+Saya ${nama} ingin memesan bimbingan.
+Mentor: ${mentor}
+Jenis Tugas: ${tugas}`;
+
+console.log(document.getElementById("successModal"));
+
+    const nomorWA = "6281365956871"; 
+    const url = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
+
+    // Tutup modal konfirmasi
+    modal.style.display = "none";
+
+    // Buka WhatsApp
+    window.open(url, "_blank");
+
+    // Tampilkan animasi sukses setelah 800ms
+    setTimeout(() => {
+        document.getElementById("successModal").style.display = "flex";
+        document.getElementById("orderStatus").classList.remove("hidden");
+    }, 800);
+}
+</script>
+
+</body>
+</html>
